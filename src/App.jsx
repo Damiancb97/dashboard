@@ -66,6 +66,8 @@ const PRIVATE_SVC = [
   { mono: 'BI', port: 8088, name: 'Learning-Bet IA', sub: 'Modelo de apuestas', bg: '#2b1d44', fg: '#c8a4ff', stopped: true },
   // Coinly: host fijo — los redirect URIs del cliente Keycloak solo admiten esta IP.
   { mono: '€', port: 5173, host: '192.168.1.139', name: 'Coinly', sub: 'Finanzas personales', icon: '/icons/services/coinly.svg', bg: '#0f3d2c', fg: '#5fe39b' },
+  // History Gen: host fijo — shorts-factory-web solo publica :8174 en la IP LAN.
+  { mono: 'HG', port: 8174, host: '192.168.1.139', name: 'History Gen', sub: 'Videoteca · shorts', bg: '#202320', fg: '#d2f879' },
 ].map(svc => ({
   ...svc,
   tag: `:${svc.port}`,
