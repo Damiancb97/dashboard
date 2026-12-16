@@ -68,10 +68,11 @@ const PRIVATE_SVC = [
   { mono: '€', port: 5173, host: '192.168.1.139', name: 'Coinly', sub: 'Finanzas personales', icon: '/icons/services/coinly.svg', bg: '#0f3d2c', fg: '#5fe39b' },
   // History Gen: host fijo — shorts-factory-web solo publica :8174 en la IP LAN.
   { mono: 'HG', port: 8174, host: '192.168.1.139', name: 'History Gen', sub: 'Videoteca · shorts', bg: '#202320', fg: '#d2f879' },
+  { mono: 'CH', port: 8150, path: '/dock', name: 'Chat stream', sub: 'Twitch · Kick · YouTube', bg: '#2a1438', fg: '#ff7ad9' },
 ].map(svc => ({
   ...svc,
   tag: `:${svc.port}`,
-  url: `http://${svc.host ?? LAN_HOST}:${svc.port}`,
+  url: `http://${svc.host ?? LAN_HOST}:${svc.port}${svc.path ?? ''}`,
 }))
 
 export default function App() {
